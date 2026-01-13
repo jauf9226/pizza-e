@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión - Pizza Ñe</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <img src="img/pizzañe.png" alt="Logo Pizza Ñe" class="logo">
+            <ul>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="tiendas.html">Tiendas</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="repartos.html">Repartos</a></li>
+            </ul>
+            <div class="user-actions">
+                <a href="login.html" class="btn-login">Iniciar sesión</a>
+                <a href="register.html" class="btn-register">Registrarse</a>
+            </div>
+        </nav>
+    </header>
+    <main style="display:flex; justify-content:center; align-items:center; height:70vh;">
+        <form id="formLogin" class="login-form" style="background:#fff; border-radius:18px; box-shadow:0 2px 10px rgba(127,171,53,0.08); padding:28px 32px; min-width:260px;">
+            <h2 style="color:#7bb432;">Iniciar sesión</h2>
+            <label for="usuario">Usuario:</label><br>
+            <input type="text" id="usuario" name="usuario" required style="width:100%;margin-bottom:13px;"><br>
+            <label for="password">Contraseña:</label><br>
+            <input type="password" id="password" name="password" required style="width:100%;margin-bottom:13px;"><br>
+            <button type="submit" class="btn-login" style="width:100%;margin-top:8px;">Entrar</button>
+            <div id="login-error" style="color:crimson;margin-top:12px;"></div>
+        </form>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('formLogin').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('login-error').textContent = "";
+            const datos = {
+                usuario: this.usuario.value,
+                password: this.password.value
+            };
+            fetch('http://localhost:3000/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(datos)
+            })
+            .then(res => res.json())
+            .then(resp => {
+                if (resp.user) {
+                    localStorage.setItem('usuario', JSON.stringify(resp.user));
+                    window.location.href = 'perfil.html';
+                } else {
+                    document.getElementById('login-error').textContent = resp.message || 'Error al iniciar sesión';
+                }
+            })
+            .catch(err => {
+                document.getElementById('login-error').textContent = "Error de conexión con el servidor";
+            });
+        });
+    </script>
+
+    <footer>
+        <p>&copy; 2025 Pizza Ñe. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

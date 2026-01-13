@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrarse - Pizza Ñe</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <img src="img/pizzañe.png" alt="Logo Pizza Ñe" class="logo">
+            <ul>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="tiendas.html">Tiendas</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="repartos.html">Repartos</a></li>
+            </ul>
+            <div class="user-actions">
+                <a href="login.html" class="btn-login">Iniciar sesión</a>
+                <a href="register.html" class="btn-register">Registrarse</a>
+            </div>
+        </nav>
+    </header>
+
+    <main style="display:flex;justify-content:center;align-items:center;height:80vh;">
+        <form id="formRegistro" method="post" style="background:#fff; border-radius:18px; box-shadow:0 2px 10px rgba(127,171,53,0.08); padding:28px 32px; min-width:300px;">
+            <h2>Registrarse</h2>
+            <label>Nombre completo:</label><br>
+            <input type="text" name="nombre" required><br>
+            <label>Teléfono:</label><br>
+            <input type="text" name="telefono" required><br>
+            <label>Correo electrónico:</label><br>
+            <input type="email" name="correo" required><br>
+            <label>Dirección:</label><br>
+            <input type="text" name="direccion" required><br>
+            <label>Fecha de nacimiento:</label><br>
+            <input type="date" name="nacimiento" required><br>
+            <label>Usuario:</label><br>
+            <input type="text" name="usuario" required><br>
+            <label>Contraseña:</label><br>
+            <input type="password" name="password" required><br><br>
+            <button type="submit">Registrarse</button>
+            <div id="registro-mensaje" style="margin-top:12px;color:crimson;"></div>
+        </form>
+    </main>
+
+    <script>
+    document.getElementById('formRegistro').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const mensaje = document.getElementById('registro-mensaje');
+        mensaje.textContent = '';
+
+        const datos = {
+            nombre: this.nombre.value.trim(),
+            telefono: this.telefono.value.trim(),
+            correo: this.correo.value.trim(),
+            direccion: this.direccion.value.trim(),
+            nacimiento: this.nacimiento.value,
+            usuario: this.usuario.value.trim(),
+            password: this.password.value
+        };
+
+        fetch('http://localhost:3000/api/registro', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datos)
+        })
+        .then(res => res.json())
+        .then(resp => {
+            if (resp.message) {
+                mensaje.style.color = 'green';
+                mensaje.textContent = resp.message;
+                this.reset(); // Limpia el formulario
+            } else {
+                mensaje.textContent = 'Error inesperado al registrar.';
+            }
+        })
+        .catch(err => {
+            mensaje.textContent = 'Error de conexión con el servidor';
+        });
+    });
+    </script>
+
+    <footer>
+        <p>&copy; 2025 Pizza Ñe. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
